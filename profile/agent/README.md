@@ -35,6 +35,15 @@ To keep the agent focused on the task, document outside work that shaped
 a skill here. Explain the choice it influenced and link to the passage
 or example a maintainer would need to revisit it.
 
+[Model-Guided Review](skills/model-guided-review/SKILL.md) asks what a
+recorded value means in its domain. The distinction between an approval
+that names an article and one that also names its revision illustrates
+the approach to interpreting data in
+[_How to Design Programs_, figure 15 and the accompanying examples](https://htdp.org/2024-11-6/Book/part_one.html#%28counter._%28figure._fig~3adata-info%29%29).
+The skill's advice to check which operations maintain a promised
+condition draws on
+[MIT's account of how operations preserve representation invariants](https://web.mit.edu/6.031/www/sp22/classes/11-abstraction-functions-rep-invariants/#invariants).
+
 [Design Rationale](skills/design-rationale/SKILL.md) keeps a decision and
 its sources together so a maintainer can trace the choice after the working
 conversation ends. We adapted [Gemini Notebook's practice of retaining citations in saved notes](https://support.google.com/gemininotebook/answer/16179559).
