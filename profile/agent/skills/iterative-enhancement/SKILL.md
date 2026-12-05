@@ -1,36 +1,51 @@
 ---
 name: iterative-enhancement
-description: "Use when designing or developing a product or system over successive passes, working from its overall shape toward more concrete behavior at its normal entry points."
+description: "Use when designing or developing a product or system in successive passes, choosing what to refine next and how it should work at its normal entry points."
 ---
 
 # Iterative Enhancement
 
-Start from the existing product, requirements, or prototype. Look across
-the capabilities in scope before detailing any one. Follow a concrete
-use through the intended entry points. Which parts already work together?
-Where does that use still rely on a sketch or a placeholder?
+Start with the outcome and who needs it. Use the requirements, prototype,
+or existing product to trace a concrete use across the work in scope
+before detailing any one part. Choose a pass that helps the user
+complete that work or answers a question that would change what to
+build. Take related changes together when only their combination gives
+useful feedback.
 
-In design work, examine a handoff from each participant's point of
-view. What can each side observe, supply, or guarantee? If two outcomes
-call for different actions, show how the recipient can tell them apart.
-A participant can supply a capability in one interaction and depend on
-another in the next. When ownership is unclear, consider the pair from
-the outside. What do its callers actually need to see?
+Examine a design handoff from both sides. What can each participant
+supply or guarantee? If two outcomes call for different actions, show
+how the recipient can tell them apart. When a guarantee is unsettled,
+show which outcome depends on it. A participant can supply a capability
+in one interaction and depend on another in the next. When ownership
+is unclear, what do callers need from the two parts together?
 
-In development, build or extend a working version at the entry points
-its callers will use. If the design relies on an unconfirmed capability,
-check what the dependency can guarantee. A substitute can serve the
-real caller while a known capability is being implemented or connected.
-If an operation cannot yet take effect, make that clear at the
-point of use. As the dependency becomes available, connect it through
-that same path and move any remaining placeholder to the deeper detail
-that still needs it. If the working code exposes a mistaken assumption,
-revise the design and retire the paths it supersedes.
+Look ahead where a mistake would be costly to undo. If another known
+use makes different demands on the same interface or stored data, work
+through both before choosing a design. If the choice turns on what a
+dependency can guarantee, check it directly. Details that can still
+change locally can wait.
 
-For example, an editor that previews text now needs to show images from
-document packages. Use the editor's Open and Preview commands with a
-sample document. The editor asks the renderer for a preview, and the
-renderer asks the open document for the bytes of `cover.png`. The sample
-document can supply those bytes while the package loader is being built.
-Once the loader is ready, use the same commands with two packages that
-contain different images named `cover.png`. Each should show its own cover.
+In development, extend the working version at the caller's normal
+entry point. While a known dependency is unavailable, a substitute can
+serve that caller. If replacing it would require callers to change or
+saved data to be converted, consider a narrower substitute or, when
+feasible, connect the dependency in this pass. Make unavailable
+operations clear at the point of use.
+
+Revisit the original use. Walk through the revised design or exercise
+the working version at its normal entry point. What can the caller do
+now, and what still gets in the way? Let that guide the next pass.
+
+If a later use has to work around an earlier choice, consider the
+known uses together. Change the substitute if it caused the difficulty.
+Revise the design if the uses call for a different division of
+responsibilities. Keep the behavior callers rely on and remove
+superseded paths. If callers or saved data still need an old path,
+identify what would allow you to remove it.
+
+For example, two document packages can contain different images named
+`cover.png`, so an editor's renderer asks the open document to resolve
+the name. While the loader is being built, use Open and Preview with a
+sample document that supplies its own image bytes. Once the loader is
+ready, try both packages with those commands. Each preview should show
+its own cover.
