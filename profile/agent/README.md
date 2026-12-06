@@ -79,6 +79,19 @@ Connecting the validator's import to the matcher's export gives the
 combined component a public validation interface while keeping matching
 internal.
 
+[Project Text Redundancy](skills/project-text-redundancy/SKILL.md) looks
+for hand-maintained copies that would have to change with the same project
+decision. This draws on [the discussion of duplicated knowledge in _The Pragmatic Programmer_](https://media.pragprog.com/titles/tpp20/dry.pdf#page=7).
+
+[OpenAI's short index](https://openai.com/index/harness-engineering/#we-made-repository-knowledge-the-system-of-record)
+points agents to design decisions. On the issue-resolution tasks in
+[a study of repository context files, section 4.3](https://arxiv.org/html/2602.11988v3#S4.SS3),
+providing context files did not meaningfully reduce the steps agents took
+to reach a file touched by the reference patch. This profile treats
+searching the source as part of the agent's job. A pointer earns its place
+when it changes where the agent makes an edit. A one-off account of the
+current architecture belongs in the task response.
+
 ## Synchronization
 
 Run these commands from `profile/agent`.
