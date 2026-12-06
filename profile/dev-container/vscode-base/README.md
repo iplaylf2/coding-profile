@@ -1,15 +1,9 @@
 # VS Code Base Image
 
-The [Containerfile](Containerfile) defines the Toolbx development image for the
-[development container profile](../README.md).
-
-Project files live in the execution host's shared home directory. Development
-tools remain writable by the container user, and each container keeps its own
-VS Code Server data.
-
 ## Build
 
-Use the profile's [build context](../README.md#build-context):
+Build from the repository root on the Fedora execution host, outside
+development containers, as the non-root user who runs Podman and Toolbx.
 
 ```bash
 podman build \
@@ -24,7 +18,9 @@ Add `--pull=always --no-cache` to refresh the base image and installed tools.
 
 ## Container
 
-Create the container and enter it once to initialize the Toolbx user:
+Toolbx shares the Fedora user's home directory, so projects stored there are
+available inside the container. On Fedora, create the container and enter it
+once to initialize the Toolbx user.
 
 ```bash
 toolbox create --image localhost/vscode-base:latest <container-name>
@@ -37,16 +33,15 @@ Install the [Dev Containers extension](https://marketplace.visualstudio.com/item
 on the client and set `dev.containers.dockerPath` to `podman` in VS Code user
 settings.
 
-For a remote execution host, configure the client's default Podman connection
-through `podman system connection` over SSH to the host user's
-[rootless socket](../host/README.md#remote-podman-access). On Linux clients, set
+For a remote execution host, [set up the default Podman connection](../host/README.md#remote-podman-access).
+On Linux clients, set
 [`CONTAINER_CONNECTION`](https://docs.podman.io/en/latest/markdown/podman.1.html#container-connection)
 to that connection's name in the client VS Code process's environment to enable
 remote mode.
 
-Attach with **Dev Containers: Attach to Running Container...**, then open
-**Dev Containers: Open Container Configuration File**. Set `remoteUser` to the
-execution host's username and use `hybrid` port discovery:
+Attach with **Dev Containers: Attach to Running Container...**, then choose
+**Dev Containers: Open Container Configuration File**. Use the Fedora container
+owner's username for `remoteUser`.
 
 ```json
 {
@@ -57,17 +52,16 @@ execution host's username and use `hybrid` port discovery:
 }
 ```
 
+Reconnect after changing `remoteUser`.
+
 [Toolbx shares the host's network and process namespaces](https://github.com/containers/toolbox/blob/main/src/cmd/create.go#L421).
 The [`hybrid` setting](https://github.com/microsoft/vscode/blob/main/src/vs/workbench/contrib/remote/common/remote.contribution.ts)
 reduces automatic forwarding of unrelated host services. Services without
 matching terminal or debug output may need manual forwarding in the Ports view.
 
-Reconnect after changing `remoteUser`.
-
 ## Tool Maintenance
 
-Update the development tools installed under `/opt/devtools/<tool>` from inside
-the container, without `sudo`:
+Run updates inside the container without `sudo`.
 
 ```bash
 pnpm self-update
@@ -75,6 +69,6 @@ pnpm runtime set node latest --global
 uv self update
 ```
 
-Image rebuilds refresh the tools installed in new containers. Additional tools
-belong in `/opt/devtools/<tool>`, exposed through `PATH` and made writable with
+Add tools in the [Containerfile](Containerfile) under `/opt/devtools/<tool>`,
+expose them through `PATH`, and make them writable with
 [make-devtool-mutable](make-devtool-mutable).

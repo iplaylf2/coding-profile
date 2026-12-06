@@ -1,13 +1,10 @@
 # Container Host
 
-Shared configuration for the Fedora Linux execution hosts in the
-[development container profile](../README.md).
-
 ## Configuration
 
-Run [playbook.yml](playbook.yml) inside the execution host, outside development
-containers, as the non-root user who owns the development containers and has
-sudo access. From the repository root:
+On the Fedora host, use the non-root account that will run Podman and Toolbx.
+This account needs sudo access and a checkout of this repository on Fedora.
+Run the playbook from the checkout's root, outside development containers.
 
 ```bash
 sudo dnf install ansible-core
@@ -19,11 +16,13 @@ Add `--ask-become-pass` when sudo requires a password. Reapply the playbook afte
 configuration changes. Restart the host after the first application or changes
 to the memory policy.
 
+On the configured host, [build the image and create a Toolbx container](../vscode-base/README.md#build).
+
 ## Remote Podman Access
 
 Configure SSH access for the container user and run `id -u` on the execution
-host to obtain that user's UID. Add the connection on the client using the
-reachable SSH endpoint:
+host to obtain that user's UID. On the client, install the Podman CLI and add
+a connection using the Fedora user's reachable SSH endpoint.
 
 ```text
 podman system connection add --default fedora "ssh://<user>@<ssh-endpoint>/run/user/<uid>/podman/podman.sock"
@@ -34,7 +33,7 @@ to attach to a container.
 
 ## Maintenance
 
-Update the installed system in place on both platforms:
+Update the installed system in place.
 
 ```bash
 sudo dnf upgrade --refresh

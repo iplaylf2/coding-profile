@@ -1,18 +1,17 @@
 # Agent Profile
 
-Use this guide to maintain the reusable agent skills and synchronize them
-with the host.
+## Synchronization
 
-## Structure
-
-- Each directory under [skills](skills/) contains a skill that can be used
-  on its own with its declared inputs. Its entry point is `SKILL.md`. Use
-  the directory name as the front matter `name` and render it in title form
-  as the H1. Keep any bundled resources in the skill directory.
-- The [synchronization rules](content-hub.yaml) define which paths are
-  deployed and where.
+To deploy the skills to the host or bring host edits back here, follow the
+[synchronization guide](../../README.md#synchronization). Run `contentctl`
+from this directory with the `agents` workspace in [content-hub.yaml](content-hub.yaml).
 
 ## Skill Design Contract
+
+Give each skill its own directory under [skills](skills/), with
+`SKILL.md` as its entry point and any bundled resources inside it.
+Keep the skill usable on its own with its declared inputs. Use the
+directory name as the front matter `name` and render it in title form as the H1.
 
 Each skill contributes domain knowledge or records how this profile chooses
 among reasonable alternatives. Keep a preference with the decision it settles.
@@ -22,12 +21,11 @@ belong to the surrounding task.
 
 Reserve front matter for identity and discovery. Use a concise task or
 domain name and describe when the skill adds value within a larger request.
-Write the body in this profile's own terms. Say what the agent should
-notice and how that affects its choice. State each chosen default and its
-scope. Use open questions for decisions that depend on evidence and exact
-instructions where a tool or format requires them. For guidance on scope
-and on testing selection and behavior with representative requests, see
-[Skill Design](skills/skill-design/SKILL.md).
+Write the body in this profile's own terms. State each default and where it
+applies. For decisions that depend on evidence, use open questions that connect
+what the agent observes to the choice it makes. Use exact instructions where
+a tool or format requires them. For guidance on testing selection and behavior
+with representative requests, see [Skill Design](skills/skill-design/SKILL.md).
 
 ## Design Influences
 
@@ -87,26 +85,6 @@ decision. This draws on [the discussion of duplicated knowledge in _The Pragmati
 points agents to design decisions. On the issue-resolution tasks in
 [a study of repository context files, section 4.3](https://arxiv.org/html/2602.11988v3#S4.SS3),
 providing context files did not meaningfully reduce the steps agents took
-to reach a file touched by the reference patch. This profile treats
-searching the source as part of the agent's job. A pointer earns its place
-when it changes where the agent makes an edit. A one-off account of the
-current architecture belongs in the task response.
-
-## Synchronization
-
-Run these commands from `profile/agent`.
-
-The `agents` workspace synchronizes `skills/**` to `${HOME}/.agents`.
-
-Preview and deploy the skills with these commands.
-
-```bash
-uv run contentctl --dry-run deploy agents
-uv run contentctl deploy agents
-```
-
-To bring host edits back into the repository, run the adoption command.
-
-```bash
-uv run contentctl adopt agents
-```
+to reach a file touched by the reference patch. These sources informed our
+decision to rely on agents to search the checkout and to keep pointers
+when they direct an edit to its source.
