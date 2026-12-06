@@ -85,6 +85,9 @@ decision. This draws on [the discussion of duplicated knowledge in _The Pragmati
 points agents to design decisions. On the issue-resolution tasks in
 [a study of repository context files, section 4.3](https://arxiv.org/html/2602.11988v3#S4.SS3),
 providing context files did not meaningfully reduce the steps agents took
-to reach a file touched by the reference patch. These sources informed our
-decision to rely on agents to search the checkout and to keep pointers
-when they direct an edit to its source.
+to reach a file touched by the reference patch. We treat source exploration
+as part of the agent's work on a task. Repeating an investigation costs
+effort when the question recurs. A hand-maintained summary needs updating
+when the underlying behavior changes, even if no task consults it. We
+favor on-demand investigation and keep pointers that direct an edit to
+its source.
