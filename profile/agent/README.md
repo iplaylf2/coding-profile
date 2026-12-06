@@ -33,6 +33,17 @@ To keep the agent focused on the task, document outside work that shaped
 a skill here. Explain the choice it influenced and link to the passage
 or example a maintainer would need to revisit it.
 
+[Project Structure](skills/project-structure/SKILL.md) applies lessons from
+module design to files. Changing how an index stores its lines affects
+every module in one design and only the storage module in the other.
+The skill uses this test of independence from
+[two decompositions of a keyword index](https://john.cs.olemiss.edu/~hcc/csci658/notes/localcopy/Parnas_Criteria_Decomposing.pdf#page=3).
+Its question about reconstructing one decision across files draws on
+[a Raft design review that flags repeated trips between classes](https://web.stanford.edu/~ouster/cgi-bin/cs190-winter18/lecture.php?topic=raftReview1).
+Before removing a file, the skill asks how people and tools find it.
+Template hooks and runtime dispatch illustrate uses that static references
+can miss in [Meta's account of dead code removal](https://engineering.fb.com/2023/10/24/data-infrastructure/automating-dead-code-cleanup/#:~:text=Code%20analysis).
+
 [Model-Guided Review](skills/model-guided-review/SKILL.md) asks what a
 recorded value means in its domain. The distinction between an approval
 that names an article and one that also names its revision illustrates
