@@ -65,28 +65,36 @@ draws on [Google's guidance on audience](https://developers.google.com/tech-writ
 Its advice to link to a fuller explanation at the point of need draws on
 [the guidance on background material in how-to guides](https://diataxis.fr/how-to-guides/#key-principles).
 
-In development, [Iterative Enhancement](skills/iterative-enhancement/SKILL.md)
-extends a working skeleton as described in
-[_Iterative Enhancement: A Practical Technique for Software Development_](https://www.cs.umd.edu/users/basili/publications/journals/J04.pdf).
-To choose what to refine, we look across the user's activities before
-detailing any one, following [Jeff Patton's story mapping practice](https://www.jpattonassociates.com/wp-content/uploads/2015/01/patton_story_mapping_bettersw_1109.pdf).
-We size the pass around the feedback it can provide, as described in
+[Iterative Enhancement](skills/iterative-enhancement/SKILL.md) looks
+across the user's activities before choosing what to refine, following
+[Jeff Patton's example of booking a flight](https://www.jpattonassociates.com/wp-content/uploads/2015/01/patton_story_mapping_bettersw_1109.pdf#page=4).
+The size of a pass depends on the feedback it can provide, as described in
 [DORA's guidance on working in small batches](https://dora.dev/capabilities/working-in-small-batches/).
 
-The skill leaves lower-level decisions open as the design takes shape,
-drawing on [stepwise refinement](https://doi.org/10.1145/362575.362577).
-It looks further ahead when a mistake would be hard to undo, applying
+We defer decisions about representation while the details can still
+change locally, drawing on [stepwise refinement](https://doi.org/10.1145/362575.362577).
+We look further ahead when a mistake would be hard to undo, applying
 [George Fairbanks's risk-driven model](https://www.georgefairbanks.com/software-architecture/risk-driven-model/).
-Revisiting the division of responsibilities when a later use exposes a
-problem draws on his [Two Kinds of Iteration](https://www.georgefairbanks.com/ieee-software-v39-n1-jan-2022-two-kinds-of-iteration).
 
-The skill examines a handoff from both sides, drawing on [Fowler's example
-of an activity acting as a predecessor or a successor](https://martinfowler.com/bliki/RoleInterface.html).
-Its question about what callers need to see draws on [WebAssembly's
-validator and matcher](https://component-model.bytecodealliance.org/composing-and-distributing/composing.html#what-is-composition).
-Connecting the validator's import to the matcher's export gives the
-combined component a public validation interface while keeping matching
-internal.
+In a design walkthrough we ask what each participant needs to know.
+A scheduling activity uses its predecessor's earliest finish and its
+successor's latest start in [Fowler's role interface example](https://martinfowler.com/bliki/RoleInterface.html).
+The caller of a composed component can see validation while matching
+stays internal in [WebAssembly's validator and matcher example](https://component-model.bytecodealliance.org/composing-and-distributing/composing.html#what-is-composition).
+
+In development we extend a working version and use the result to choose
+what to take up next. The original project control list carried both
+missing capabilities and redesign work across passes. We use the
+project's existing plans for that purpose, adapting [the original method](https://www.cs.umd.edu/users/basili/publications/journals/J04.pdf#page=2).
+For work waiting on an external change, we name the event that would
+let it resume, drawing on a [study of deferred technical debt](https://doi.org/10.1007/s10664-020-09854-3).
+
+When a new use needs a workaround, we revisit the design that led to
+it, following [Fairbanks's distinction between design and code iteration](https://www.georgefairbanks.com/ieee-software-v39-n1-jan-2022-two-kinds-of-iteration).
+In a benchmark of successive changes, prompts to plan first or avoid
+redundant code improved initial measures of complexity and redundancy
+but did little to slow their growth across passes. This informed our
+choice to ask what happens on a later use. See [the prompting experiment, section 3.4](https://arxiv.org/html/2603.24755v2#S3.SS4).
 
 [Project Text Redundancy](skills/project-text-redundancy/SKILL.md) looks
 for hand-maintained copies that would have to change with the same project

@@ -1,51 +1,59 @@
 ---
 name: iterative-enhancement
-description: "Use when designing or developing a product or system in successive passes, choosing what to refine next and how it should work at its normal entry points."
+description: "Use when designing or developing a product or system in successive passes and feedback from a sketch or working version can guide what to change next."
 ---
 
 # Iterative Enhancement
 
-Start with the outcome and who needs it. Use the requirements, prototype,
-or existing product to trace a concrete use across the work in scope
-before detailing any one part. Choose a pass that helps the user
-complete that work or answers a question that would change what to
-build. Take related changes together when only their combination gives
-useful feedback.
+## Choose the next pass
 
-Examine a design handoff from both sides. What can each participant
-supply or guarantee? If two outcomes call for different actions, show
-how the recipient can tell them apart. When a guarantee is unsettled,
-show which outcome depends on it. A participant can supply a capability
-in one interaction and depend on another in the next. When ownership
-is unclear, what do callers need from the two parts together?
+Use the requirements, sketch, or working version to trace a task from
+its starting point to the outcome a user or caller needs. When resuming,
+check which steps work today and which still rely on an assumption.
+Choose a pass that lets someone complete a useful part of the task or
+answers a question that would change the design. Size the pass so
+someone can judge the result, even when that takes changes in several
+places.
 
-Look ahead where a mistake would be costly to undo. If another known
-use makes different demands on the same interface or stored data, work
-through both before choosing a design. If the choice turns on what a
-dependency can guarantee, check it directly. Details that can still
-change locally can wait.
+Look ahead where a choice would be costly to undo. If two known uses
+make different demands on the same data or interface, work through
+both before settling it. A local, reversible detail can wait until it
+affects the use or decision at hand.
 
-In development, extend the working version at the caller's normal
-entry point. While a known dependency is unavailable, a substitute can
-serve that caller. If replacing it would require callers to change or
-saved data to be converted, consider a narrower substitute or, when
-feasible, connect the dependency in this pass. Make unavailable
-operations clear at the point of use.
+## Try the change
 
-Revisit the original use. Walk through the revised design or exercise
-the working version at its normal entry point. What can the caller do
-now, and what still gets in the way? Let that guide the next pass.
+Walk through a proposed design from the user's point of view. At a
+handoff, what can each participant supply, and can the recipient tell
+what to do next? When a decision turns on a guarantee, check it with
+the person or system responsible for it. If it remains uncertain,
+show which outcome depends on it.
 
-If a later use has to work around an earlier choice, consider the
-known uses together. Change the substitute if it caused the difficulty.
-Revise the design if the uses call for a different division of
-responsibilities. Keep the behavior callers rely on and remove
-superseded paths. If callers or saved data still need an old path,
-identify what would allow you to remove it.
+In development, extend the working version through the entry point its
+callers use. Try an input that would reveal whether the change had its
+intended effect. While a dependency is unavailable, a substitute can
+let the caller try the surrounding behavior. Keep its assumptions
+within the part it replaces and its limits visible at the point of use.
 
-For example, two document packages can contain different images named
-`cover.png`, so an editor's renderer asks the open document to resolve
-the name. While the loader is being built, use Open and Preview with a
-sample document that supplies its own image bytes. Once the loader is
-ready, try both packages with those commands. Each preview should show
-its own cover.
+## Use what the pass revealed
+
+What did the walkthrough settle or the working version let someone do?
+If that fulfills the request, the work can end here. Otherwise, use
+what you learned to choose which remaining outcome to pursue next.
+
+For example, a customer requests a booking, loses the reply, and
+tries again. If the service recorded one reservation but the customer
+cannot find it, improve how they retrieve the confirmation. If it
+recorded two, change how it handles the retry. Try the sequence again
+from the customer's booking screen.
+
+If a promised behavior must wait, keep it open where the project
+plans the remaining work. Identify what would unblock it and what a
+caller would observe once it works. When that condition is met,
+deliver the behavior and verify it through the caller's intended
+entry point.
+
+If another use has to work around an earlier choice, consider the uses
+together. Would changing the shared data or moving a responsibility
+make both easier to support? Before retiring an earlier path, trace who
+still uses it. Preserve the behavior they rely on and remove what
+served only the earlier pass.
