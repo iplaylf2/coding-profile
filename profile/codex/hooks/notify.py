@@ -1,70 +1,81 @@
-#!/usr/bin/env python3
-"""Build and deliver Codex reply notifications."""
+"""Read a Codex Stop event from stdin and send a reply notification to Feishu."""
 
 import argparse
-from dataclasses import asdict
-from datetime import datetime, timezone
 import json
 import os
-from pathlib import Path
 import sys
+from contextlib import suppress
+from dataclasses import asdict
+from datetime import datetime, timezone
+from pathlib import Path
 
 from notifications import DeliveryError, feishu
 from notifications.codex import build_notification
 
 
-def error_description(error: Exception) -> str:
+def read_stop_event() -> dict:
+    event = json.load(sys.stdin)
+    if not isinstance(event, dict):
+        raise TypeError("Expected a JSON object")
+    return event
+
+
+def read_settings(path: Path, *, dry_run: bool) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        if dry_run:
+            return {}
+        raise
+
+
+def safe_error_message(error: Exception) -> str:
     """Keep credentials, response bodies, and reply content out of diagnostics."""
     if isinstance(error, DeliveryError):
         return str(error)
     return type(error).__name__
 
 
-def record(log_path: Path, event: dict, status: str, error: str | None = None):
+def log_delivery(log_path: Path, event: dict, error: str | None) -> None:
     entry = {
         "time": datetime.now(timezone.utc).isoformat(),
         "session_id": event.get("session_id"),
         "turn_id": event.get("turn_id"),
-        "status": status,
+        "status": "failed" if error is not None else "sent",
     }
-    if error:
+    if error is not None:
         entry["error"] = error
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with os.fdopen(
-        os.open(log_path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "a"
+        os.open(log_path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600),
+        "a",
+        encoding="utf-8",
     ) as log:
-        log.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        log.write(json.dumps(entry) + "\n")
 
 
 def main(argv=None) -> int:
-    codex_home = Path(os.environ.get("CODEX_HOME", "~/.codex")).expanduser().resolve()
+    codex_home = Path(os.getenv("CODEX_HOME") or "~/.codex").expanduser().resolve()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--config",
         type=Path,
-        default=Path(
-            os.environ.get(
-                "CODEX_NOTIFICATION_CONFIG", codex_home / "notifications.json"
-            )
+        default=os.getenv(
+            "CODEX_NOTIFICATION_CONFIG", codex_home / "notifications.json"
         ),
         help="Host settings file (default: %(default)s)",
     )
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Print structured notification data without sending it",
+        help="Print the notification as JSON without sending it or logging delivery",
     )
     args = parser.parse_args(argv)
     event = {}
+    failure = None
     try:
-        event = json.load(sys.stdin)
-        config_path = args.config.expanduser()
-        try:
-            settings = json.loads(config_path.read_text(encoding="utf-8"))
-        except FileNotFoundError:
-            if not args.dry_run:
-                raise
-            settings = {}
+        event = read_stop_event()
+        settings = read_settings(args.config.expanduser(), dry_run=args.dry_run)
         notification = build_notification(
             event,
             codex_home=codex_home,
@@ -75,22 +86,15 @@ def main(argv=None) -> int:
             return 0
 
         feishu.send(notification, **settings["feishu"])
-        record(codex_home / "hooks" / "notifications.log", event, "sent")
-    except Exception as error:
-        description = error_description(error)
+    except Exception as error:  # noqa: BLE001 - Hook failures must not request another turn.
+        failure = safe_error_message(error)
         if args.dry_run:
-            print(description, file=sys.stderr)
+            print(failure, file=sys.stderr)
             return 1
-        try:
-            record(
-                codex_home / "hooks" / "notifications.log", event, "failed", description
-            )
-        except OSError:
-            pass
-    finally:
-        if not args.dry_run:
-            # Notification failures must never request another Codex turn.
-            print("{}")
+
+    with suppress(OSError):
+        log_delivery(codex_home / "hooks" / "notifications.log", event, failure)
+    print("{}")
     return 0
 
 

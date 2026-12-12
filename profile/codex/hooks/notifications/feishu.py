@@ -7,18 +7,16 @@ from urllib.request import Request, urlopen
 
 from . import DeliveryError, Notification
 
-
 REPLY_MAX_CHARS = 600
 REPLY_MAX_LINES = 12
 
 
-def _single_line(value: str, limit: int) -> str:
-    text = " ".join(value.split())
+def _truncate(text: str, limit: int) -> str:
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
-def _reply_preview(notification: Notification) -> str:
-    lines = notification.text.splitlines()
+def _reply_preview(text: str) -> str:
+    lines = text.splitlines()
     text = "\n".join(lines)
     if len(text) <= REPLY_MAX_CHARS and len(lines) <= REPLY_MAX_LINES:
         return text
@@ -52,10 +50,10 @@ def _row(label: str, value: str) -> dict:
 
 
 def make_message(notification: Notification) -> dict:
-    workspace = _single_line(notification.workspace, 100)
-    title = _single_line(notification.title, 200)
+    workspace = _truncate(notification.workspace, 100)
+    title = _truncate(notification.title, 200)
     elements = [_row("工作区", workspace), _row("会话", title)]
-    preview = _reply_preview(notification)
+    preview = _reply_preview(notification.text)
     if preview:
         elements.append(
             {"tag": "div", "text": {"tag": "plain_text", "content": preview}}
@@ -66,9 +64,9 @@ def make_message(notification: Notification) -> dict:
                 "tag": "div",
                 "text": {
                     "tag": "plain_text",
-                    "content": "打开会话查看完整回复"
+                    "content": "点击卡片查看完整回复"
                     if preview
-                    else "打开会话查看回复",
+                    else "点击卡片打开会话",
                     "text_size": "notation",
                     "text_color": "grey",
                 },

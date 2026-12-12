@@ -6,15 +6,26 @@ from html.parser import HTMLParser
 class _HtmlText(HTMLParser):
     """Extract visible text from HTML fragments."""
 
+    _BLOCK_TAGS = frozenset(
+        {"blockquote", "details", "div", "li", "p", "pre", "summary", "tr"}
+        | {"h1", "h2", "h3", "h4", "h5", "h6"}
+    )
+
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts = []
         self.hidden = None
 
+    def render_fragment(self, fragment: str) -> str:
+        # Opening and closing tags can arrive in separate Markdown tokens.
+        self.parts.clear()
+        self.feed(fragment)
+        return "".join(self.parts)
+
     def handle_starttag(self, tag, attrs):
         if tag in {"script", "style"}:
             self.hidden = tag
-        elif tag in {"br", "hr", "p", "div", "li", "tr", "pre", "blockquote"}:
+        elif tag in self._BLOCK_TAGS or tag in {"br", "hr"}:
             self.parts.append("\n")
         elif tag == "img":
             self.parts.append(dict(attrs).get("alt") or "")
@@ -22,7 +33,7 @@ class _HtmlText(HTMLParser):
     def handle_endtag(self, tag):
         if tag == self.hidden:
             self.hidden = None
-        elif tag in {"p", "div", "li", "tr", "pre", "blockquote"}:
+        elif tag in self._BLOCK_TAGS:
             self.parts.append("\n")
 
     def handle_data(self, data):
@@ -43,9 +54,7 @@ def markdown_text(value: str) -> str:
     def render(token):
         kind = token["type"]
         if kind in {"inline_html", "block_html"}:
-            html.parts.clear()
-            html.feed(token["raw"])
-            return "".join(html.parts)
+            return html.render_fragment(token["raw"])
         if kind == "text":
             return "" if html.hidden else unescape(token["raw"])
         if kind in {"codespan", "block_code"}:
