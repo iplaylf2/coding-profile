@@ -45,3 +45,6 @@ pycache
 displaysleep
 mdutil
 pmset
+buildah
+oneshot
+trunc

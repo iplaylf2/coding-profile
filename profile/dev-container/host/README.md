@@ -33,6 +33,12 @@ to attach to a container.
 
 ## Maintenance
 
+The host playbook enables a [daily user timer](systemd/user/podman-image-cache.timer)
+for the rootless Podman image cache. The [service](systemd/user/podman-image-cache.service)
+removes untagged local images created more than seven days ago that carry the
+`io.buildah.version` label. It keeps images referenced by containers or other
+images.
+
 Update the installed system in place.
 
 ```bash

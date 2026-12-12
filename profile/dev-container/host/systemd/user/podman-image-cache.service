@@ -1,0 +1,19 @@
+[Unit]
+Description=Remove expired Podman build images
+
+[Service]
+Type=oneshot
+UnsetEnvironment=CONTAINER_HOST CONTAINER_CONNECTION
+# Skip remote connections, but fail the unit if Podman cannot report its status.
+ExecCondition=:/usr/bin/bash -c '\
+    remote=$(/usr/bin/podman info --format "{{.Host.ServiceIsRemote}}") || exit 255; \
+    [[ "$remote" == false ]]'
+# Recheck each newly dangling parent against the same filters before removing it.
+ExecStart=:/usr/bin/bash -ec '\
+    while true; do \
+        images=$(/usr/bin/podman image list --quiet --no-trunc \
+            --filter=dangling=true --filter=containers=false --filter=readonly=false \
+            --filter=label=io.buildah.version --filter=until=168h); \
+        [[ -n "$images" ]] || break; \
+        /usr/bin/xargs /usr/bin/podman image rm --ignore --no-prune <<< "$images"; \
+    done'
