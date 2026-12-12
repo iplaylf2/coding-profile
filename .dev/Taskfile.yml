@@ -10,11 +10,10 @@ tasks:
       - aqua install
 
   check:
-    desc: Run all repository checks
+    desc: Check repository formatting
     dir: ..
     cmds:
       - aqua exec -- oxfmt --check .
-      - aqua exec -- npx --yes cspell@10.0.1 lint .
 
   format:
     desc: Format supported repository files

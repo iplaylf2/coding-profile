@@ -17,8 +17,7 @@ This repository holds reusable configuration for a personal coding environment.
 - To build a macOS development VM, follow the
   [macOS guest build instructions](profile/macos/README.md#macos-build).
 
-For formatting and spell-checking this repository, see the
-[development tooling guide](.dev/README.md).
+See the [formatting guide](.dev/README.md) to check or format repository files.
 
 ## Synchronization
 
