@@ -2,9 +2,9 @@
 
 ## Synchronization
 
-To deploy the skills to the host or bring host edits back here, follow the
-[synchronization guide](../../README.md#synchronization). Run `contentctl`
-from this directory with the `agents` workspace in [content-hub.yaml](content-hub.yaml).
+From `profile/agent`, follow the [synchronization guide](../../README.md#synchronization)
+with the [`agents` workspace](content-hub.yaml) to deploy the skills or
+bring host edits back into this checkout.
 
 ## Skill Design Contract
 

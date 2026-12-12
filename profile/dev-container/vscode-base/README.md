@@ -19,29 +19,28 @@ Add `--pull=always --no-cache` to refresh the base image and installed tools.
 ## Container
 
 Toolbx shares the Fedora user's home directory, so projects stored there are
-available inside the container. On Fedora, create the container and enter it
-once to initialize the Toolbx user.
+available inside the container. On Fedora, create a container (here named
+`vscode-dev`) and enter it once to initialize the Toolbx user.
 
 ```bash
-toolbox create --image localhost/vscode-base:latest <container-name>
-toolbox enter <container-name>
+toolbox create --image localhost/vscode-base:latest vscode-dev
+toolbox enter vscode-dev
 ```
 
 ## VS Code Connection
 
-Install the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-on the client and set `dev.containers.dockerPath` to `podman` in VS Code user
-settings.
-
-For a remote execution host, [set up the default Podman connection](../host/README.md#remote-podman-access).
-On Linux clients, set
+If VS Code runs outside the Fedora host, make sure the client's
+[default Podman connection](../host/README.md#remote-podman-access) points to that host.
+For a Linux client connecting to a remote host, set
 [`CONTAINER_CONNECTION`](https://docs.podman.io/en/latest/markdown/podman.1.html#container-connection)
-to that connection's name in the client VS Code process's environment to enable
-remote mode.
+to that connection's name in the VS Code process's environment.
 
-Attach with **Dev Containers: Attach to Running Container...**, then choose
-**Dev Containers: Open Container Configuration File**. Use the Fedora container
-owner's username for `remoteUser`.
+On the client, install the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+and set `dev.containers.dockerPath` to `podman` in VS Code user settings.
+
+Run **Dev Containers: Attach to Running Container...** and select the
+container you created. Then run **Dev Containers: Open Container Configuration File**.
+Set `remoteUser` to the Fedora username that owns the container.
 
 ```json
 {

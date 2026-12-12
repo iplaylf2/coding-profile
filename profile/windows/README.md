@@ -2,21 +2,30 @@
 
 ## Execution Host
 
-Use WSL 2 with systemd enabled. In PowerShell, install and start the official
-[Fedora WSL distribution](https://fedoraproject.org/misc/). Replace `<release>`
-with the Fedora release number [chosen for both platforms](../dev-container/README.md#execution-hosts).
+Use WSL 2 with systemd enabled. Replace `<release>` throughout this guide
+with the number of your [chosen Fedora release](../dev-container/README.md#execution-hosts).
+In PowerShell, install and start the official
+[Fedora WSL distribution](https://fedoraproject.org/misc/).
 
 ```powershell
 wsl --install "FedoraLinux-<release>"
 wsl --distribution "FedoraLinux-<release>"
 ```
 
-[Configure the container host](../dev-container/host/README.md#configuration)
-inside the Fedora distribution.
+Inside Fedora, [configure the container host](../dev-container/host/README.md#configuration).
 
-To restart Fedora after configuration or updates, run
-`wsl --terminate "FedoraLinux-<release>"` in PowerShell, then start the
-distribution again with `wsl --distribution "FedoraLinux-<release>"`.
+### Restart Fedora
+
+When configuration or updates require a restart, return to PowerShell and
+restart the distribution.
+
+```powershell
+wsl --terminate "FedoraLinux-<release>"
+wsl --distribution "FedoraLinux-<release>"
+```
+
+After the first restart, [build the image and create a Toolbx container](../dev-container/vscode-base/README.md#build)
+in Fedora.
 
 ## Windows Client
 

@@ -1,13 +1,17 @@
 # Repositories Profile
 
-Each child directory holds the workspace assets for the repository with that
-name. For example, to synchronize a `content-hub` checkout, start in
-`profile/repositories` and set `SRC_PATH` to the path of that checkout.
+Each directory here contains VS Code settings and any tool launchers for
+the repository of the same name. Run the sync commands from that profile
+directory. Set `SRC_PATH` to the root of the checkout you want to update or
+read from.
+
+For example, start in `profile/repositories` and use the absolute path to
+your `content-hub` checkout.
 
 ```bash
 cd content-hub
 export SRC_PATH=/path/to/content-hub
 ```
 
-From the selected directory, follow the [synchronization guide](../../README.md#synchronization)
-using the `src` workspace.
+Follow the [synchronization guide](../../README.md#synchronization) with
+the `src` workspace. It points to `SRC_PATH`.
