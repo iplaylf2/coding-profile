@@ -1,56 +1,73 @@
 ---
 name: skill-design
-description: "Use when creating, reviewing, or improving a reusable agent skill, including which requests should activate it and how it guides work once loaded."
+description: "Use when creating or revising an agent skill, or evaluating when it gets used and what it contributes."
 ---
 
 # Skill Design
 
-## Contribution and Activation
+## What would change with the skill?
 
-- In a representative request, what does the agent already get from its
-  ordinary context? What additional knowledge or deliberate preference would
-  change the work it produces?
-- What feature of the request makes that contribution useful? Which nearby
-  request shares the vocabulary but calls for different work?
-- On a revision, which guidance earns its place? If successive additions
-  give a narrow case undue weight, what structure would better serve the
-  recurring task?
+Take a representative request. What can the agent already accomplish
+with its usual context and tools? Where would domain knowledge, a
+deliberate preference, or a specific procedure change the result?
 
-The runtime presents the name and description before loading the body. What
-work would an agent expect from those words, and where does the body guide
-that work? Which requests would benefit from the body but be missed by the
-description? Which details first become useful after selection?
+What warrants a change beyond the case that prompted it? A stated
+preference can settle a choice. A single counterexample can expose a
+faulty assumption. If an agent surprised you, what connects its choice
+to the guidance? What else could explain the result?
 
-## Guidance After Activation
+As the agent and its tools improve, which instructions still help?
+Have fixes for one case come to dominate unrelated work? What would
+be lost if you removed the guidance or retired the skill?
 
-- Which choice has the author already made? State the default and its scope.
-  For an open judgment, what evidence could lead to different answers, and
-  how would each answer change the work?
-- Which detail has to be exact for a format or operation to work? Where does
-  the order of steps affect the outcome?
-- For a closed set, which source defines membership? When examples illustrate
-  an open set, what would help the agent recognize an unlisted case? Which
-  incidental detail might the examples accidentally teach as a requirement?
-- What action depends on a fact maintained elsewhere? Would stating it in
-  the skill help the agent decide, or can it consult the definition at the
-  point of use? Keep sources that explain why the author chose the guidance
-  with the design rationale for maintainers.
-- If the skill is installed on its own, what belongs in the body at every
-  activation? Which details warrant a bundled resource?
+## When should the agent load it?
 
-## Checking the Design
+What feature of the request makes the skill useful, even as part of a
+larger task? Put that use early in the description. What work would
+the agent expect from the name and description together? Where does
+the body help it do that work?
 
-The front matter and resource paths can be checked against the target runtime
-and repository conventions. Behavioral checks depend on what the design claims.
+If two skills fit, what distinct work would each contribute? Would a
+single skill serve both uses? If installed alone, what inputs and
+resources would each need? Which details could the agent load only
+when it encounters a particular case?
 
-- For activation, give an evaluator only the available names and descriptions.
-  Would realistic paraphrases of a request still select the skill? Would
-  similar wording with a different intent lead the evaluator to skip it?
-- After activation, what observable feature of the result would show the
-  guidance worked? Use the task's normal inputs. To assess what a change adds,
-  compare the same task with the previous version or with the skill absent.
-- For a judgment that should transfer, try a different setting where the
-  deciding conditions still hold. In a familiar task, vary a fact that
-  should change the action. Does the guidance lead to an appropriate choice
-  in each case? On a revision, also check a use the previous version served
-  well.
+## What should guide the work?
+
+- Which decisions are settled? State the default and its scope. Where
+  would changing a format or the order of operations break the result?
+  Give precise instructions there.
+- Which choices depend on evidence? Frame a question the agent can
+  resolve from the task and its sources. Does the wording assume
+  something the agent needs to establish? How would different answers
+  change the work?
+- What defines the allowed cases? If an example illustrates a broader
+  principle, which incidental detail might become an unintended rule?
+- Which facts can the agent get from an authoritative source when needed?
+  Keep sources that explain the author's choices in the design rationale
+  for maintainers.
+
+## Does it work?
+
+What claim needs checking? Verify metadata and resource paths against
+the runtime and local conventions.
+
+For selection, what can the agent see before loading the skill? Try
+paraphrases and nearby requests with a different intent using only
+that information. To find out what the agent actually used, check
+which version it loaded and how it applied the guidance.
+
+For behavior, what outcome matters across different valid solutions?
+What would a convenient measure of success miss?
+
+- If the decision turns on reliability, how much do results vary
+  with the same guidance? Repeat the task with each version or with
+  the skill present and absent, keeping other conditions alike. How
+  does the difference compare with variation within each group?
+- To check whether a judgment transfers, try a task that played no
+  part in shaping the guidance. Does the choice still fit when the
+  setting changes? Does it change when a decisive fact changes?
+  What previously successful use might regress?
+
+If the only reason to revise the skill is an inconclusive comparison,
+leave the guidance in place.

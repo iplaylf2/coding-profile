@@ -1,37 +1,33 @@
 ---
 name: naming
-description: "Use when choosing or reviewing a name or naming system for the meaning it conveys and the distinctions its audience needs."
+description: "Use when choosing or reviewing names for what they mean and how users tell related things apart."
 ---
 
 # Naming
 
-## Meaning in Use
+## What must the name convey?
 
-- Where will people encounter the name? What meaning is already supplied by
-  its surroundings, and which distinctions must travel with the name when
-  it appears elsewhere?
-- What does the concept denote in practice? Which term do practitioners use
-  for that meaning, and do its implications fit the actual use? Which words
-  in the request are exact terms and which express the idea informally?
-- Which nearby names might someone confuse with this one? What distinction
-  should a reader recognize across the group?
-- For a quantity, what does the value represent? Which unit or basis is already
-  apparent in use, and which needs to travel with the name?
+Where will people see the name, and what will they have to choose or
+predict there? Which meaning comes from the surroundings? What context
+disappears when the name travels elsewhere?
 
-## Compare Names in Context
+Which terms in the request are fixed, and which describe the idea
+informally? What would practitioners expect from the usual term?
+Check that expectation against actual use. For a quantity, try a value
+where two readings of the unit, basis, or counting rule would lead to
+different actions.
 
-- In a representative use alongside its peers, what scope would a reader
-  infer from the candidate? How well does that fit what it denotes?
-- What would adding or removing a word change about meaning, recognition, or
-  ease of finding the name? Who would recognize an abbreviation in that use?
-- When a candidate needs several qualifiers, do they express a useful
-  distinction or reveal that one term has several meanings? Would renaming
-  the shared concept or revising the names together make those meanings
-  clearer than a local edit?
-- Can each candidate be used in its exact written form on the intended
-  surface? Which distinctions survive that form?
-- When reviewing an existing name, what does it already convey, and what
-  would someone understand more accurately if it changed?
-- For a naming system, what distinction does each part encode? When can a part
-  be omitted? Try the rule on a plausible new member to see whether it gives
-  that member a distinct, intelligible name.
+## Which name works in use?
+
+Put the candidate beside its peers in the exact form people will see.
+What might someone confuse it with? Which distinctions survive the
+format's limits? If you drop or abbreviate a word, who could still
+recognize the name or find it by searching?
+
+When revising a name, compare it with the original in the same use.
+What would someone understand more accurately? If each new qualifier
+fixes a different ambiguity, which meanings might need separate names?
+
+For a naming system, what distinction does each part carry, and when
+can it be omitted? Try naming the next plausible member. Would a
+reader be able to pick it out of the group?

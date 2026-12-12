@@ -1,34 +1,36 @@
 ---
 name: interaction-retrospective
-description: "Use when drawing on an agent interaction to decide how the agent should act in future situations or where that guidance belongs."
+description: "Use when deciding what an agent should learn from an interaction or user correction for future tasks."
 ---
 
 # Interaction Retrospective
 
-## What the Record Supports
+## What could the agent know at the time?
 
-- Which choice affected the outcome? What could the agent know when it made
-  that choice, and what became clear only later?
-- What did the user accept or correct on this occasion? What behavior and
-  scope, if any, did they explicitly ask to carry forward?
-- Which observations support the lesson independently, and which comments
-  revisit the same decision and outcome?
-- What guidance was available at the point of decision? What do the agent's
-  words and actions show about how it used that guidance?
+Which choice affected the outcome? What evidence and guidance were
+available then? What became clear only after the user responded?
 
-## What Carries Forward
+What did the user accept or correct this time? What did they explicitly
+ask to carry forward, and over what scope? When inferring a preference,
+which observations support it independently and which revisit the same
+decision?
 
-- In what later situation would repeating or changing this behavior help?
-  In what similar-looking case would a different choice be appropriate?
-- What would guidance add at that point? When the work itself has been
-  corrected, what evidence suggests that different guidance would have
-  changed the agent's original decision?
-- Which details let a future agent recognize that decision? What can stay in
-  the interaction record once the lesson is expressed in the destination's
-  own terms?
-- Which source reaches the agent where the decision is made? If none does,
-  what recurring need would justify a new one? How much emphasis does the
-  lesson deserve alongside the other guidance there?
+## What would help next time?
 
-A lesson without a suitable home can remain a recommendation. The record can
-also support leaving existing guidance as it is.
+Replay the choice with the proposed change. Would the agent have seen
+it in time? What would it have done differently?
+
+If guidance already existed, what shows whether the agent saw it and
+how it applied it? A useful rule may have been out of reach. Following
+a rule and getting a poor result may expose a problem in the rule or
+the tool.
+
+Where would the lesson apply again? In what similar case would a
+different choice be appropriate? What would let the next agent tell
+the cases apart?
+
+If the evidence supports only a local correction, leave broader
+guidance alone. For a lasting lesson, which instructions reach the
+agent at that point? Express it there in terms that make sense without
+the conversation. If no suitable place exists, what recurring need
+warrants a new one? A recommendation can stand on its own.

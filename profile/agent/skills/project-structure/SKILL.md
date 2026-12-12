@@ -1,54 +1,45 @@
 ---
 name: project-structure
-description: "Use when organizing project materials by responsibility, including when to split, merge, or remove files, where shared facts belong, and what a unit exposes to readers or callers."
+description: "Use when deciding how to split, merge, or remove files and modules, where shared facts belong, or what interfaces to expose."
 ---
 
 # Project Structure
 
-## Choosing Boundaries
+## What belongs together?
 
-Start with work the project needs to support. What do readers, callers,
-or maintainers need to find, use, or change together?
+Try a change the project needs. Where does the same decision send a
+maintainer back and forth between files? What would become easier if
+those parts lived together?
 
-- How are the entries at this level used? What qualifies a new entry
-  to join a collection? Which jobs does the parent assign to particular
-  entries? Try placing the next addition suggested by current work.
-- What could someone use or change independently if these parts were in
-  separate files? What context would they then have to piece back together?
-- When a task takes someone across files, which parts express one decision?
-  Would bringing them together make that decision easier to understand or
-  change? If they shared a file, which parts would readers or callers
-  still need to reach independently?
+If the parts lived in separate files, what could someone find, use, or
+change independently? Which details would still have to change together?
+What context would a reader have to reconstruct?
 
-## Sources
+At the proposed boundary, try placing the next addition suggested by
+current work. What makes it a peer of the other entries? Which choices
+belong to the collection as a whole?
 
-When two places express the same rule or value, what sets it in each?
-Could one change independently of the other? Give each shared fact one
-maintained source in the unit that defines it.
+## Who owns the decision?
 
-A live view can link to that source or derive its contents from it. If a
-record describes a past event, which dated observation or source revision
-captures the state it needs?
+If a value appears twice, what sets it in each place? Could the two
+legitimately change independently? Give each shared fact one maintained
+source in the unit that defines it.
 
-If a directory already records which units exist, what does a separate
-index contribute? Which choices about selection or order does it own,
-and which entries would merely have to be kept in sync?
+- When another view must stay current, can it link to or derive from
+  that source? When it records a past event, which observation or
+  revision captures the state it needs?
+- If a directory already defines membership, what does an index add?
+  It may own the selection or order in which people see those entries.
 
-## Interfaces and Dependencies
+## What depends on the boundary?
 
-- Through which entry point does a reader or caller find and use the unit?
-  What must be visible there, and what can stay inside?
-- What knowledge crosses the boundary, and in which direction? If one unit
-  changes an internal detail, which other unit would have to change with it?
-- What actually establishes a dependency suggested by the directory layout?
-  If a chain of dependencies leads back to its starting unit, does the cycle
-  interfere with the order in which the units must be ready or understood?
+Which entry points do readers and callers use? What needs to be visible
+there? If an internal detail changes, who else has to know? Trace actual
+dependencies. If they form a cycle, how does it affect the order in
+which the parts must be ready or understood?
 
-What work or information would be lost if a file disappeared? Move any
-material that belongs elsewhere to its owner and update references that
-can point there directly. What still depends on the file itself? A reader
-may rely on a published path, or a tool may discover it by convention.
-Remove the file when it has no remaining role.
-
-After changing a boundary, follow the affected entry points to check that
-readers and callers can find and use what they need.
+After moving a file's contents to their owners, update references that
+can point there directly. Who still needs the path itself? Check for
+published links and discovery by convention. Remove the file when it has
+no remaining role. Follow the affected entry points to verify that
+readers and callers can still reach what they need.

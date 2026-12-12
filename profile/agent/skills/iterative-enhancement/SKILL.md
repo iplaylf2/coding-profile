@@ -1,59 +1,54 @@
 ---
 name: iterative-enhancement
-description: "Use when designing or developing a product or system in successive passes and feedback from a sketch or working version can guide what to change next."
+description: "Use when feedback from a sketch or working version should guide successive rounds of design or development."
 ---
 
 # Iterative Enhancement
 
-## Choose the next pass
+## What would the next pass settle?
 
-Use the requirements, sketch, or working version to trace a task from
-its starting point to the outcome a user or caller needs. When resuming,
-check which steps work today and which still rely on an assumption.
-Choose a pass that lets someone complete a useful part of the task or
-answers a question that would change the design. Size the pass so
-someone can judge the result, even when that takes changes in several
-places.
+Follow the intended task from the user's or caller's starting point
+to the requested outcome. What can they do now? Where does success
+still depend on an assumption?
 
-Look ahead where a choice would be costly to undo. If two known uses
-make different demands on the same data or interface, work through
-both before settling it. A local, reversible detail can wait until it
-affects the use or decision at hand.
+Choose a pass that delivers a useful part of the task or answers a
+question that would change the design. What could someone try afterward
+to judge the result? That may take changes in several places.
 
-## Try the change
+Which choices would be costly to undo? If known uses make different
+demands on a shared interface or record, work through them together
+before settling it. Leave reversible details open until they matter.
 
-Walk through a proposed design from the user's point of view. At a
-handoff, what can each participant supply, and can the recipient tell
-what to do next? When a decision turns on a guarantee, check it with
-the person or system responsible for it. If it remains uncertain,
-show which outcome depends on it.
+## What would change the next decision?
 
-In development, extend the working version through the entry point its
-callers use. Try an input that would reveal whether the change had its
-intended effect. While a dependency is unavailable, a substitute can
-let the caller try the surrounding behavior. Keep its assumptions
-within the part it replaces and its limits visible at the point of use.
+In a walkthrough, what can each participant supply at a handoff? Can
+the recipient act on it? Check a crucial guarantee with the person or
+system responsible for it. If it remains uncertain, which outcome is
+still in doubt?
 
-## Use what the pass revealed
+In development, extend the working version through the caller's usual
+entry point. Try a case whose possible outcomes suggest different
+changes. If a customer loses a booking reply and retries, check both
+the reservations and what the customer sees. Two reservations point to
+retry handling. One reservation the customer can't find points to
+confirmation retrieval. Try the sequence again after the change.
 
-What did the walkthrough settle or the working version let someone do?
-If that fulfills the request, the work can end here. Otherwise, use
-what you learned to choose which remaining outcome to pursue next.
+When a dependency is unavailable, what can a substitute demonstrate?
+Keep its assumptions local and make its limits visible to the caller.
 
-For example, a customer requests a booking, loses the reply, and
-tries again. If the service recorded one reservation but the customer
-cannot find it, improve how they retrieve the confirmation. If it
-recorded two, change how it handles the retry. Try the sequence again
-from the customer's booking screen.
+## What remains to deliver?
 
-If a promised behavior must wait, keep it open where the project
-plans the remaining work. Identify what would unblock it and what a
-caller would observe once it works. When that condition is met,
-deliver the behavior and verify it through the caller's intended
-entry point.
+Compare the result with the requested outcome. What did this pass
+settle? If the request is still open, use what you learned to choose
+and carry out the next feasible change.
 
-If another use has to work around an earlier choice, consider the uses
-together. Would changing the shared data or moving a responsibility
-make both easier to support? Before retiring an earlier path, trace who
-still uses it. Preserve the behavior they rely on and remove what
-served only the earlier pass.
+If a new use needs a workaround, what makes it necessary? Compare the
+uses. Which differences can stay local? Would changing a shared record
+or moving a responsibility serve both uses better?
+
+Who still relies on the earlier path? Preserve the behavior they need
+and remove what served only the previous pass.
+
+Keep deferred behavior in the project's existing plans. What would
+unblock it, and what would the caller observe once it works? When that
+condition is met, deliver and verify it through the intended entry point.

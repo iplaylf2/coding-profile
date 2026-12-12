@@ -1,71 +1,58 @@
 ---
 name: project-text-redundancy
-description: "Use when deciding what project text to record or generate given what agents can reconstruct on demand and what their tools already do. Also use to distinguish original from derived claims in software project records or check whether a tool enforces a written project rule."
+description: "Use when deciding what project text to keep or generate, what agents can derive, or which written rules tools enforce."
 ---
 
 # Project Text Redundancy
 
-Start with the task as the agent receives it, without the passage.
-Which details must the agent understand to choose an action and use
-its result? Instructions for work a tool already performs can be
-redundant even when the agent could not reproduce the steps unaided.
-For knowledge the agent does need, a passage is redundant if the
-agent can reliably recover its meaning from sources it can discover
-at the point of use.
+## What would the agent miss without the passage?
 
-Even the only written account of a call chain can be redundant. Expect
-the agent to trace code across packages, query tools, and reason over
-the results when the question arises, even if it recurs. Report findings
-needed only for the current task in the response. By default, omit or
-remove a summary that only saves that search, provided no other task
-or consumer depends on having that copy.
+Start from the task as the agent receives it. What must it know to
+choose an action or interpret the result? Which sources could it
+discover then, without clues from the passage? Can it reliably recover
+the same meaning for the relevant version and inputs?
 
-## What establishes the claim?
+Expect the agent to trace code across packages and query tools on
+demand. If a summary only saves that investigation, omit or remove it
+by default, even when the question recurs. Give one-off findings in
+the response. Keep a pointer when it changes where the agent acts,
+as when the target of an edit is the schema that generates a client.
 
-Work claim by claim. Identify where a value is chosen, a promise made,
-or an observation recorded firsthand. That source contributes original
-information. A claim is derivable if you can reconstruct its full
-meaning from other sources for the relevant inputs and version. Either
-kind of information can appear in code or prose. If a claim's basis is
-unclear, what evidence would establish it?
+## What establishes each claim?
 
-If a decision changed, which representations would follow automatically
-and which would need another edit to express the same decision? Trace
-where a client gets a fallback that matches a schema default. A
-conformance test may pin that value independently to detect a broken
-promise to callers. If the contract and implementation disagree,
-identify both before deciding which to correct.
+Where was a value chosen, a promise made, or an observation first
+recorded? Either code or prose can be the original source. Which
+passages express the same decision even if their details differ?
+Which could legitimately change independently?
 
-## What work does the tool perform?
+Code can show which packages a module imports today. A promise to
+keep it usable in a minimal image governs future changes. Even a test
+that repeats a default may independently protect a promise to callers.
+If sources disagree, establish what each represents before choosing
+which to amend.
 
-For a programmatic expression to take over work described in prose,
-identify the step in the agent's workflow that executes it or uses it
-as input under defined rules. What does that step produce or check?
-Passing “release after approval” from a YAML field to an agent delivers
-a natural-language instruction. Which release paths check approval and
-stop if it is missing?
+## Which work does a tool take over?
 
-Before removing instructions a tool could replace, verify its effect
-at the entry point the agent will use. For a choice left to the agent,
-keep the part that supplies a basis it could not otherwise discover
-when making that choice.
+At the entry point the agent uses, what actually executes, and what
+choice remains? Verify the tool's effect before cutting instructions.
+The agent need not be able to reproduce a step the tool performs.
+What information does it still need to make the remaining choice?
 
-## What needs to persist in the project?
+A pipeline that passes “release after approval” to an agent delivers
+an instruction. Which release paths check for approval and stop when
+it is missing?
 
-Judge related cuts together. Which source will still establish each
-claim that matters after the edit? Code can establish a package's
-current imports. A promise that it must work in an image without the
-web package governs future changes. Preserve the source of that promise
-and its reason. A passage that repeats them can go if its consumers
-can reach the source when they need it. When evidence moves, update
-references that rely on it.
+## What needs to stay at each entry point?
 
-A release tool may read a Markdown table at a fixed path, or a release
-contract may require the project to ship it. Keep the required artifact
-available at that interface. If replacing manual upkeep with generation,
-check the output through the normal release path.
+If one decision changes, which copies need a manual edit and which
+update automatically? Give the decision one maintained source. Where
+can readers follow a link to it, and where must the text remain
+usable on its own?
 
-When the remaining sources cover every needed claim and the file itself
-is no longer required, remove it and its index entries. Keep a pointer
-when it changes where the agent acts, as when edits belong in the schema
-that generates a client.
+If a tool reads a table at a fixed path or a release must ship it,
+preserve that interface. When replacing manual upkeep with generation,
+check the resulting artifact through the normal release path.
+
+Consider the cuts together. Can each consumer still find the source
+of each needed claim and its rationale? Update references when it
+moves. Remove files and index entries that have lost their purpose.

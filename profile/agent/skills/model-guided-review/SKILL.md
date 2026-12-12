@@ -1,38 +1,43 @@
 ---
 name: model-guided-review
-description: "Use when a reader needs to understand what a design represents or how its rules distinguish cases, including when the model is implicit in prose or spread across sources."
+description: "Use when explaining what a design represents or checking which cases its data and rules can distinguish."
 ---
 
 # Model-Guided Review
 
-## What the reader needs to distinguish
+## What distinction matters?
 
-Start with the reader's question or a use the design promises to support.
-If the answer is already in a data structure, rule, or observed sequence,
-show the part that settles it and explain what follows.
+Start with the reader's question or a use the design promises to
+support. If a record, rule, or observed sequence settles the question
+directly, show the relevant part and what follows.
 
-When the reader would have to piece the model together, follow one use
-across the sources. What stays the same? What can vary independently?
+If the model is implicit or spread across sources, trace one use in
+the project's terms. What keeps its identity? What can vary independently?
 Show the relationship in a form the reader can apply to another case.
-Use the source's terms, point to what supports your reading, and mark
-assumptions that would change the answer.
+Point to the evidence and mark assumptions that affect the answer.
 
-For example, a rule says “publish approved articles.” Suppose revision 1
-of article A is approved and revision 2 arrives. `Approval(A)` names the
-article. `Approval(A, 1)` also names the revision that received approval.
-The rule leaves open whether revision 2 needs fresh approval.
+## Can the design tell the cases apart?
 
-## What the model establishes
+When two situations call for different responses, could they leave
+the same record or look identical to the caller? If two readings or
+versions differ, find a case that exposes the difference and trace
+it through both.
 
-Compare what the model allows with a stated promise or a use that depends
-on it. If two situations need different responses, can the caller tell
-them apart? If a record admits a combination the contract excludes,
-check whether any operation can produce it. When a case reveals a
-difference between versions or plausible readings, trace it through each.
+Does “publish approved articles” require fresh approval after an edit?
+Suppose a reviewer opens revision 1 and the author saves revision 2
+before the reviewer clicks Approve. `Approval(article)` leaves the
+revision unspecified. `Approval(article, revision)` can name either
+one. Does the operation record the revision displayed to the reviewer
+or the latest one at the time of the click? Which revision does the
+publisher check?
 
-The dependency paths `A → B → D` and `A → C → D` show that B and C
-share prerequisite D. To decide whether building A can run D twice,
-check how the scheduler handles a shared target. To find out how often
-D ran in yesterday's build, check that build's execution log. If the
-deciding evidence is missing, say what the model establishes and what
-would settle the open question.
+## What would establish the claim?
+
+A representation may admit a state the contract excludes. Which
+operations can reach that state, and which preserve the contract?
+What would show whether it occurred in a particular run?
+
+For example, the paths `A → B → D` and `A → C → D` share prerequisite D.
+Whether D can run twice depends on the scheduler. How often it ran
+yesterday is a question for the execution log. If evidence is missing,
+state what the model establishes and what would settle the open question.

@@ -1,48 +1,39 @@
 ---
 name: writing-and-editing
-description: "Use when drafting, revising, or reviewing prose calls for a choice about wording, structure, or emphasis for the reader. This includes editorial choices left open by a specialized format."
+description: "Use when drafting, editing, or reviewing prose for wording, structure, or emphasis suited to its readers."
 ---
 
 # Writing and Editing
 
-## Purpose and Reader
+## Where does the reader start?
 
-What brings the reader to this piece, and what does the author want them
-to understand, decide, or do? Which parts of the brief guide the writer's
-choices? Consider the title, where the text will appear, and what readers
-will already know or have at hand. What must the piece supply for them?
+What brings the reader here? What should they understand, decide, or
+do by the end? Which parts of the brief are instructions to the writer,
+and which belong in the piece?
 
-## Order and Emphasis
+Given the title and where the piece will appear, what can the reader
+take for granted? Would they welcome the answer in the first line?
+If the answer would puzzle them, what part of current practice explains
+why it matters?
 
-Arrange the material so each passage builds on what the reader knows.
-If they need background to see why a change matters, describe the part
-of current practice that explains the problem. A reader who already
-understands the issue may be ready for the answer in the first line.
+## What changes the reading?
 
-Introduce a distinction where it changes how the reader would understand
-what follows. Use examples where they make an idea concrete. Give each
-point the space its importance and difficulty warrant. Work a qualification
-into the passage it changes. Include the explanation readers need to
-understand or act. If a fuller account would help them pursue a related
-question, point to it where that question arises.
+Where would a reader first need a distinction, example, or qualification?
+Place it there. Which details deserve space because they change the
+conclusion or the next step? Link to fuller background where a reader
+would want to pursue it.
 
-## Meaning and Voice
+What voice fits the author and the occasion? Which terms carry a precise
+meaning here? Where will readers need to verify a claim? Keep each
+source with the claim it supports as passages move or disappear.
+How far does the evidence justify the conclusion?
 
-Choose wording that conveys the author's meaning in a voice suited to the
-occasion. Which terms have a precise meaning in this document? For a
-claim readers may need to verify, point to the source that supports it.
-When drawing a conclusion from evidence, show how it follows and match
-its scope and certainty to that evidence. When moving or cutting text,
-keep each source with the claim it still supports.
+In a wording-only edit, preserve the original meaning and force. Could
+a reader take an option as a duty or an estimate as a promise? Flag any
+gap that requires a substantive decision separately.
 
-In a wording-only edit, preserve the meaning and force of the original.
-Would a revision turn an option into an obligation, or a tentative
-finding into a conclusion? Flag gaps or discrepancies separately when
-resolving them would require a substantive change.
+## Does the piece stand on its own?
 
-## Read the Whole Piece
-
-Read in sequence with only the context the reader will have at hand. If
-the opening sets an expectation the body does not meet, use the author's
-purpose to decide which passage to revise. By the end, can the reader
-state the main point and see what a conclusion or next step depends on?
+Read it in sequence with only what the audience will have. Does the
+body deliver what the opening led them to expect? Can they tell which
+conditions apply to which actions?
