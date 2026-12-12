@@ -1,10 +1,10 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/v2.60.2/json-schema/aqua-yaml.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/v2.66.1/json-schema/aqua-yaml.json
 registries:
   - type: standard
-    ref: v4.534.0 # renovate: depName=aquaproj/aqua-registry
+    ref: v4.601.0 # renovate: depName=aquaproj/aqua-registry
 packages:
-  - name: go-task/task@v3.52.0
-  - name: oxc-project/oxc/oxfmt@apps_v1.73.0
+  - name: go-task/task@v3.55.0
+  - name: oxc-project/oxc/oxfmt@oxfmt_v0.82.0
 checksum:
   enabled: true
   require_checksum: true

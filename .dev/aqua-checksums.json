@@ -1,68 +1,68 @@
 {
   "checksums": [
     {
-      "id": "github_release/github.com/go-task/task/v3.52.0/task_darwin_amd64.tar.gz",
-      "checksum": "416348147BC2F1C729417249D932ADD7894FB01A126128778195942C249D7C0B",
+      "id": "github_release/github.com/go-task/task/v3.55.0/task_darwin_amd64.tar.gz",
+      "checksum": "C52B69CDDB55A495197A70926EC39C115FBEDA60C018FAFA50F14F931BAB7088",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/go-task/task/v3.52.0/task_darwin_arm64.tar.gz",
-      "checksum": "DEBFA9A3BC06FCB5D5550B44725ECD22BB305499CE057BD6D7A774DB5CDAA7B8",
+      "id": "github_release/github.com/go-task/task/v3.55.0/task_darwin_arm64.tar.gz",
+      "checksum": "D6629CDFDA5A490E4290E8CBA9641C12FE50C7A821689462FC76A1B83ADE4C82",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/go-task/task/v3.52.0/task_linux_amd64.tar.gz",
-      "checksum": "02C679FFAE53DCA791804847D78B31731615894E292948397C971C87AC9E95BD",
+      "id": "github_release/github.com/go-task/task/v3.55.0/task_linux_amd64.tar.gz",
+      "checksum": "82ED42072D958476EE5DA1619366BCC6BFF06CC567EB1403E83BE3B03A21DD03",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/go-task/task/v3.52.0/task_linux_arm64.tar.gz",
-      "checksum": "7E0044108830CEC0534577B289564E3B7C83E6DF276FEB631A1EDC63D04E4EBE",
+      "id": "github_release/github.com/go-task/task/v3.55.0/task_linux_arm64.tar.gz",
+      "checksum": "6DADCFE592C04B1AC4CBB3175CF4388A61E01359CE699164A2DDF441A50D36DB",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/go-task/task/v3.52.0/task_windows_amd64.zip",
-      "checksum": "E3BD4439B445F4F135758A2666EC8B33CCDE789F7F615309C58F116B0E566E79",
+      "id": "github_release/github.com/go-task/task/v3.55.0/task_windows_amd64.zip",
+      "checksum": "F2F584BB9707DADDD351C60E95F18CCEE0D9215E95153364A09D78A08A9E5A4C",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/go-task/task/v3.52.0/task_windows_arm64.zip",
-      "checksum": "3F3B5BBF23D10C73F8F11BC4A47D1465F3A61A30FA231FDDF0A87EDC52937237",
+      "id": "github_release/github.com/go-task/task/v3.55.0/task_windows_arm64.zip",
+      "checksum": "FF3C3A8B317C83B44F170A2FEDF0ECA9968320298B65D256D86C42C061149FA7",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/oxc-project/oxc/apps_v1.73.0/oxfmt-aarch64-apple-darwin.tar.gz",
-      "checksum": "9F1EF964C66C0788555B2B3C587458188142D7A3E6B8E500C6B588BAB144303D",
+      "id": "github_release/github.com/oxc-project/oxc/oxfmt_v0.82.0/oxfmt-aarch64-apple-darwin.tar.gz",
+      "checksum": "CF2E332A6B53B981CA48E568C9F3891DC607D6DEC1E60CB1B7A5404F68B89866",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/oxc-project/oxc/apps_v1.73.0/oxfmt-aarch64-pc-windows-msvc.zip",
-      "checksum": "6CD886B27936D1DA7ACAC71C2DDC27B4D6118E031491D1E21AEC0A9A1E0DE4AD",
+      "id": "github_release/github.com/oxc-project/oxc/oxfmt_v0.82.0/oxfmt-aarch64-pc-windows-msvc.zip",
+      "checksum": "42AB816284CD3A748C96EB11D2D786F64DD6EE2EBCF4A598E165A84D78F50870",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/oxc-project/oxc/apps_v1.73.0/oxfmt-aarch64-unknown-linux-musl.tar.gz",
-      "checksum": "9F797674F9F2F6A6B3DF1EDD1A93BAC6C89F522C5400F9D2A3DCD482F042DD3C",
+      "id": "github_release/github.com/oxc-project/oxc/oxfmt_v0.82.0/oxfmt-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "F0F95C0C93E498EDA6455AC73A96266B6DB5D54D05F2E1E4010736F8B7537B24",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/oxc-project/oxc/apps_v1.73.0/oxfmt-x86_64-apple-darwin.tar.gz",
-      "checksum": "4F38FBB8BF53EC834F92C64AF8AAFA21943F13AE0CDCA0B69713D271EEDB8B64",
+      "id": "github_release/github.com/oxc-project/oxc/oxfmt_v0.82.0/oxfmt-x86_64-apple-darwin.tar.gz",
+      "checksum": "F024EA7E6137012938AF8253CCA16E0AE6BC7CAC710C018D6B48C67F263881CB",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/oxc-project/oxc/apps_v1.73.0/oxfmt-x86_64-pc-windows-msvc.zip",
-      "checksum": "8F7EAB6B9E9C05706B8C4634421A7677D56734091FB0F925E583955C0ACD72C5",
+      "id": "github_release/github.com/oxc-project/oxc/oxfmt_v0.82.0/oxfmt-x86_64-pc-windows-msvc.zip",
+      "checksum": "526ED71867D29E5CC6548872A19576FA7D37B65E2C181628A923AD36D75A4B62",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/oxc-project/oxc/apps_v1.73.0/oxfmt-x86_64-unknown-linux-musl.tar.gz",
-      "checksum": "AB9DE7D87B1B76DE275B3C7C8E976F70D787EFFA5EA96F05ABE389A506C9974E",
+      "id": "github_release/github.com/oxc-project/oxc/oxfmt_v0.82.0/oxfmt-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "78F20C52EB6BA580FE856C7AEF8A8F4778971137A315C6338E9B271E437D9579",
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.534.0/registry.yaml",
-      "checksum": "A09B1A70F0B4AE01A1DBC95602BFD56E34A09EFA858FD30217494CA5A65FE4C9",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.601.0/registry.yaml",
+      "checksum": "49F4D17DDD15560355424A4B6E67AA9AEF84506A2F685C4AFA138FF1ED71894F",
       "algorithm": "sha256"
     }
   ]
