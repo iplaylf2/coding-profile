@@ -7,17 +7,18 @@ description: "Use when deciding how to split, merge, or remove files and modules
 
 ## What belongs together?
 
-Try a change the project needs. Where does the same decision send a
-maintainer back and forth between files? What would become easier if
-those parts lived together?
+Try a change the project needs. Where would it fit directly? If one
+decision sends a maintainer back and forth between files, what would
+bringing those parts together save?
 
-If the parts lived in separate files, what could someone find, use, or
-change independently? Which details would still have to change together?
-What context would a reader have to reconstruct?
+Keep the parts of one decision together by default. What would a
+separate file or module let someone find, use, or change independently?
+Which parts would still have to change together? What context would
+a reader have to reconstruct?
 
-At the proposed boundary, try placing the next addition suggested by
-current work. What makes it a peer of the other entries? Which choices
-belong to the collection as a whole?
+For a collection, what makes the entries peers? Which choices belong
+to the collection as a whole? If the current work calls for another
+entry, where would it fit?
 
 ## Who owns the decision?
 
@@ -34,9 +35,12 @@ source in the unit that defines it.
 ## What depends on the boundary?
 
 Which entry points do readers and callers use? What needs to be visible
-there? If an internal detail changes, who else has to know? Trace actual
-dependencies. If they form a cycle, how does it affect the order in
-which the parts must be ready or understood?
+there? If callers went directly to the owner, what knowledge or
+coordination would they take on? If an internal detail changes, who
+else has to know?
+
+Trace actual dependencies. If they form a cycle, how does it affect
+the order in which the parts must be ready or understood?
 
 After moving a file's contents to their owners, update references that
 can point there directly. Who still needs the path itself? Check for

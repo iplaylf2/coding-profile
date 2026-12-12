@@ -13,16 +13,18 @@ disappears when the name travels elsewhere?
 
 Which terms in the request are fixed, and which describe the idea
 informally? What would practitioners expect from the usual term?
-Check that expectation against actual use. For a quantity, try a value
-where two readings of the unit, basis, or counting rule would lead to
-different actions.
+Reuse it when that expectation matches actual use. If two terms seem
+interchangeable, what would fall under only one of them? For a quantity,
+try a value where two readings of the unit, basis, or counting rule
+would lead to different actions.
 
 ## Which name works in use?
 
 Put the candidate beside its peers in the exact form people will see.
 What might someone confuse it with? Which distinctions survive the
-format's limits? If you drop or abbreviate a word, who could still
-recognize the name or find it by searching?
+format's limits? Omit what the context reliably supplies. If you drop
+or abbreviate a word, who could still recognize the name or find it
+by searching?
 
 When revising a name, compare it with the original in the same use.
 What would someone understand more accurately? If each new qualifier

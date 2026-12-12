@@ -49,6 +49,7 @@ or moving a responsibility serve both uses better?
 Who still relies on the earlier path? Preserve the behavior they need
 and remove what served only the previous pass.
 
-Keep deferred behavior in the project's existing plans. What would
-unblock it, and what would the caller observe once it works? When that
-condition is met, deliver and verify it through the intended entry point.
+Which promised outcomes still have to wait? Keep those commitments
+open in the project's existing plans. What would unblock each one,
+and what would the caller observe once it works? When that condition
+is met, deliver and verify it through the intended entry point.

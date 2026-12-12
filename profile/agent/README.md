@@ -20,6 +20,10 @@ terms. State preferences where they settle a choice and use open questions
 for judgments that depend on evidence. General collaboration, compatibility
 review, and migration planning belong to the surrounding task.
 
+When several choices meet the same need, we prefer the one that leaves
+less for people and agents to remember, coordinate, or maintain. If a
+step disappears, what work goes away and what shifts to someone else?
+
 Keep each skill usable on its own. Give it a directory containing
 `SKILL.md` and any bundled resources. Reserve front matter for the
 directory name (`name`) and a concise `description` of when the skill
@@ -131,3 +135,10 @@ effort when the question recurs. A hand-maintained summary needs updating
 when the underlying behavior changes, even if no task consults it. We
 favor on-demand investigation and keep pointers that direct an edit to
 its source.
+
+We prefer to encode stable rules so the project can check them even
+when the author never reads the instructions. The choice depends on
+when the relevant facts are available. A [static type checker](https://www.typescriptlang.org/docs/handbook/2/basic-types.html#static-type-checking)
+can find a bad call without running the program. [JSON Schema validation](https://json-schema.org/draft/2020-12/json-schema-validation#section-3)
+checks an instance, which might be a file in the repository or a
+request received at runtime.

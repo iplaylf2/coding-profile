@@ -16,12 +16,15 @@ the project's terms. What keeps its identity? What can vary independently?
 Show the relationship in a form the reader can apply to another case.
 Point to the evidence and mark assumptions that affect the answer.
 
-## Can the design tell the cases apart?
+## Which cases should the design tell apart?
 
 When two situations call for different responses, could they leave
-the same record or look identical to the caller? If two readings or
-versions differ, find a case that exposes the difference and trace
-it through both.
+the same record or look identical to the caller? When the design
+distinguishes two states, what decision, later transition, or question
+about the past depends on keeping them distinct?
+
+If two readings or versions differ, find a case that exposes the
+difference and trace it through both.
 
 Does “publish approved articles” require fresh approval after an edit?
 Suppose a reviewer opens revision 1 and the author saves revision 2
