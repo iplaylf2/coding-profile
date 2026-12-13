@@ -1,18 +1,16 @@
 ---
 name: project-text-redundancy
-description: "Use when deciding what project text to keep or generate, what agents can derive, or which written rules tools can check or enforce."
+description: "Use when deciding what project text to keep given what agents can derive, or which written rules tools can check or enforce."
 ---
 
 # Project Text Redundancy
 
-## Who needs the passage?
+## What would the agent miss without the passage?
 
-Who uses the text, and what will they have at hand? A table an agent
-can reconstruct from source may be essential to an offline reader.
-
-For agent instructions, what would the agent decide or interpret
-differently without the passage? What can it reliably recover for the
-relevant inputs and version from sources it could discover on its own?
+Start from the task as the agent receives it. What must it know to
+choose an action or interpret the result? Without clues from the
+passage, which sources could it find at that point? Can it reliably
+recover the same meaning for the relevant inputs and version?
 
 Expect the agent to trace code and query tools on demand. Omit or
 remove summaries that only save that investigation, even when the
@@ -32,40 +30,40 @@ A test that repeats a default may independently protect a promise to
 callers. If sources disagree, establish what each represents before
 choosing which to amend.
 
-## Which rules could the project check or enforce?
+## What work can tools take over?
 
-Which rules still depend on someone remembering them? What facts
-distinguish a violation from a valid exception, and when are they
-available? Prefer encoding stable rules where the project already
-defines the allowed choices. What would the check save relative to
-the cost of keeping it accurate?
+Trace the paths a written instruction covers. Which steps run
+automatically on each path? Which rules still depend on the agent
+remembering them?
 
-Can a type or schema rule out invalid states? What can a static check
-establish from code or configuration alone? A tool can flag an import
-of a network library. Would banning it also exclude optional online
-features? If the promise is offline use, which operations would you
-test without network access? What would a passing test leave open?
+Prefer encoding stable rules where the project defines the allowed
+choices. What would a check save relative to the cost of keeping it
+accurate?
 
-If the decision depends on live data, where can the operation enforce
-it? A pipeline that forwards “release after approval” to an agent still
-relies on the agent. Which paths check that the release has approval
-and stop if it is missing?
+What facts distinguish a violation from a valid exception? Which
+can a type, schema, or static check establish? What would a test
+demonstrate, and what must the operation check each time it runs?
 
-Verify what runs at the entry point in use. What triggers the check?
-What happens on failure? For a new check, try a violation and a
-nearby valid case through that entry point.
+Suppose a release requires approval of the exact revision. A pipeline
+that only passes this instruction to the agent leaves the check to
+the agent. A schema can require an approval ID. Which release paths
+verify that the approval covers this revision and stop if it doesn't?
+
+Verify what triggers the check and what happens on failure. For a
+new check, try a violation and a nearby valid case through the entry
+point the agent uses.
 
 ## What still needs words?
 
-Once coverage is clear, remove instructions for work the tool takes
-over. Who still needs to run the tool or act on its result? Keep the
-guidance, reasons, and exceptions they need to make that choice.
+When a tool takes over a step, drop the instruction to do it by hand.
+If only some paths still require that step from the agent, narrow the
+instruction to those paths. What guidance, reasons, or exceptions
+does the agent need to invoke the tool or act on its result?
 
-Give each decision one maintained source. Where can readers follow a
-link, and where must the text stand alone? If a release must ship a
-table at a fixed path, can it be generated from that source? Verify
-the artifact through the normal release path.
+Give each decision one maintained source. If a tool or delivery
+contract requires a copy, can the project generate it from that
+source? Verify the content, format, and path where the copy is used.
 
-Consider the cuts together. Can each consumer still find what it needs?
-Update references and remove files and index entries that have lost
-their purpose.
+Consider the cuts together. Can the agent still find each needed
+claim and its rationale starting from the task? Update references and
+remove files and index entries that have lost their purpose.

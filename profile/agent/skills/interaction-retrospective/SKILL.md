@@ -31,6 +31,7 @@ the cases apart?
 
 If the evidence supports only a local correction, leave broader
 guidance alone. For a lasting lesson, which instructions reach the
-agent at that point? Express it there in terms that make sense without
-the conversation. If no suitable place exists, what recurring need
-warrants a new one? A recommendation can stand on its own.
+agent at that point and match the scope of the lesson? What other
+tasks would the change affect? Express the lesson in terms that make
+sense without the conversation. If no suitable place exists, what
+recurring need warrants a new one? A recommendation can stand on its own.

@@ -12,16 +12,16 @@ the proposed measure? If a requirement applies, which choices does it
 settle and which does it leave open? If the original reason has gone
 away, who still depends on the behavior?
 
-Trace a concrete case without the measure. What would still hold?
-Where could it fail, and who would be affected? What valid use could
-the measure prevent? Let the consequences on each side determine
-how much evidence to seek.
+Trace a concrete case without the measure. Which inputs or actions
+could lead to it here? What would still hold, what could fail, and
+who would be affected? What valid use could the measure prevent?
+Let the consequences on each side determine how much evidence to seek.
 
 ## Where does the guarantee hold?
 
-Trace the condition from where it is established to where someone
-relies on it. Which paths bypass the check? What can invalidate the
-condition between those points?
+Where must the condition hold? Can any path reach that point without
+establishing it? On paths that do establish it, what could invalidate
+it before use?
 
 Could the representation or operation ensure the condition directly?
 If checks overlap, what does each catch independently? What difference

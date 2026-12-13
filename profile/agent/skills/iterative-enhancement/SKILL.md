@@ -33,8 +33,10 @@ the reservations and what the customer sees. Two reservations point to
 retry handling. One reservation the customer can't find points to
 confirmation retrieval. Try the sequence again after the change.
 
-When a dependency is unavailable, what can a substitute demonstrate?
-Keep its assumptions local and make its limits visible to the caller.
+If a dependency is unavailable, what could a substitute demonstrate?
+What still needs the real dependency? Would switching to it require
+changes to callers or saved data? If you use a substitute, keep its
+assumptions local and its limits visible to the caller.
 
 ## What remains to deliver?
 
@@ -49,7 +51,8 @@ or moving a responsibility serve both uses better?
 Who still relies on the earlier path? Preserve the behavior they need
 and remove what served only the previous pass.
 
-Which promised outcomes still have to wait? Keep those commitments
-open in the project's existing plans. What would unblock each one,
-and what would the caller observe once it works? When that condition
-is met, deliver and verify it through the intended entry point.
+If a promised outcome must wait, keep the commitment open. Use the
+project's plan for remaining work when it has one. What would unblock
+the outcome, and what would the caller observe once it works? When
+that condition is met, deliver and verify it through the intended
+entry point.

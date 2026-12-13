@@ -7,9 +7,9 @@ description: "Use when deciding how to split, merge, or remove files and modules
 
 ## What belongs together?
 
-Try a change the project needs. Where would it fit directly? If one
-decision sends a maintainer back and forth between files, what would
-bringing those parts together save?
+Try a task the project needs to support. What needs to be read or
+changed together? If one decision sends a maintainer back and forth
+between files, what would bringing those parts together save?
 
 Keep the parts of one decision together by default. What would a
 separate file or module let someone find, use, or change independently?
@@ -30,7 +30,7 @@ source in the unit that defines it.
   that source? When it records a past event, which observation or
   revision captures the state it needs?
 - If a directory already defines membership, what does an index add?
-  It may own the selection or order in which people see those entries.
+  Does it determine which entries to include or in what order?
 
 ## What depends on the boundary?
 

@@ -1,6 +1,6 @@
 ---
 name: skill-design
-description: "Use when creating or revising an agent skill, or evaluating when it gets used and what it contributes."
+description: "Use when creating, reviewing, or revising an agent skill, or testing when it loads and how it affects the work."
 ---
 
 # Skill Design
@@ -10,6 +10,11 @@ description: "Use when creating or revising an agent skill, or evaluating when i
 Take a representative request. What can the agent already accomplish
 with its usual context and tools? Where would domain knowledge, a
 deliberate preference, or a specific procedure change the result?
+
+For an existing skill, what decision was it meant to guide, and
+whose needs matter to that decision? What in the request or prior
+work supports that reading? Would an agent following the current
+wording weigh those needs?
 
 What warrants a change beyond the case that prompted it? A stated
 preference can settle a choice. A single counterexample can expose a
@@ -41,8 +46,9 @@ when it encounters a particular case?
   resolve from the task and its sources. Does the wording assume
   something the agent needs to establish? How would different answers
   change the work?
-- What defines the allowed cases? If an example illustrates a broader
-  principle, which incidental detail might become an unintended rule?
+- What defines the allowed cases? Would the agent recognize a valid
+  case outside the examples? Which details might it carry over from
+  an example even when the task leaves them open?
 - Which facts can the agent get from an authoritative source when needed?
   Keep sources that explain the author's choices in the design rationale
   for maintainers.
@@ -58,7 +64,9 @@ that information. To find out what the agent actually used, check
 which version it loaded and how it applied the guidance.
 
 For behavior, what outcome matters across different valid solutions?
-What would a convenient measure of success miss?
+What would a convenient measure of success miss? To assess a revision,
+compare the same request under the old and new guidance. Which
+decisions should change and which should stay the same?
 
 - If the decision turns on reliability, how much do results vary
   with the same guidance? Repeat the task with each version or with

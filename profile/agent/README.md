@@ -20,9 +20,11 @@ terms. State preferences where they settle a choice and use open questions
 for judgments that depend on evidence. General collaboration, compatibility
 review, and migration planning belong to the surrounding task.
 
-When several choices meet the same need, we prefer the one that leaves
-less for people and agents to remember, coordinate, or maintain. If a
-step disappears, what work goes away and what shifts to someone else?
+Whose work is in scope for this decision? Look to the request and
+the project's actual uses. When several choices meet the same need,
+we prefer the one that leaves less to remember, coordinate, or
+maintain. If a step disappears, what work goes away and what shifts
+to someone else?
 
 Keep each skill usable on its own. Give it a directory containing
 `SKILL.md` and any bundled resources. Reserve front matter for the
@@ -121,6 +123,11 @@ but did little to slow their growth across passes. This informed our
 choice to ask what happens on a later use. See [the prompting experiment, section 3.4](https://arxiv.org/html/2603.24755v2#S3.SS4).
 
 ### [Project Text Redundancy](skills/project-text-redundancy/SKILL.md)
+
+We judge redundancy from the working agent's task. Even the only
+written account of a call chain can be redundant if the agent can
+trace it from the checkout. When a tool or delivery contract requires
+that account, deriving it from the code can save manual upkeep.
 
 We look for hand-maintained copies that would have to change with the
 same project decision. This draws on [the discussion of duplicated knowledge in _The Pragmatic Programmer_](https://media.pragprog.com/titles/tpp20/dry.pdf#page=7).

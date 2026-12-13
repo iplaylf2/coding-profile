@@ -1,15 +1,15 @@
 ---
 name: naming
-description: "Use when choosing or reviewing names for what they mean and how users tell related things apart."
+description: "Use when choosing or reviewing a name or naming system for the meaning and distinctions it conveys in context."
 ---
 
 # Naming
 
 ## What must the name convey?
 
-Where will people see the name, and what will they have to choose or
-predict there? Which meaning comes from the surroundings? What context
-disappears when the name travels elsewhere?
+What does the name denote? In each place it appears, who uses it
+and what do they need to distinguish or predict? What meaning comes
+from the surrounding context, and what must the name convey on its own?
 
 Which terms in the request are fixed, and which describe the idea
 informally? What would practitioners expect from the usual term?
@@ -20,11 +20,10 @@ would lead to different actions.
 
 ## Which name works in use?
 
-Put the candidate beside its peers in the exact form people will see.
-What might someone confuse it with? Which distinctions survive the
-format's limits? Omit what the context reliably supplies. If you drop
-or abbreviate a word, who could still recognize the name or find it
-by searching?
+Compare the candidate with its peers in the exact form it will take.
+What might it be confused with? Which distinctions survive the format's
+limits? Omit what the context reliably supplies. If you drop or
+abbreviate a word, how does that affect recognition and search?
 
 When revising a name, compare it with the original in the same use.
 What would someone understand more accurately? If each new qualifier

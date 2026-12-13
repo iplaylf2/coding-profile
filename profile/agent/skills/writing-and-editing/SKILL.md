@@ -7,14 +7,13 @@ description: "Use when drafting, editing, or reviewing prose for wording, struct
 
 ## Where does the reader start?
 
-What brings the reader here? What should they understand, decide, or
-do by the end? Which parts of the brief are instructions to the writer,
-and which belong in the piece?
+What brings the intended reader here? What does the author want them
+to understand, decide, or do? Which parts of the brief guide the
+writer's choices, and which belong in the piece?
 
-Given the title and where the piece will appear, what can the reader
-take for granted? Would they welcome the answer in the first line?
-If the answer would puzzle them, what part of current practice explains
-why it matters?
+Given the title and where the piece will appear, what will the reader
+already know or have at hand? What, if anything, do they need before
+the main point will make sense?
 
 ## What changes the reading?
 
